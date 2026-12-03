@@ -7,8 +7,9 @@
 The Light Detection (I2C) lab interfaces with the following:
 * Pololu Gearmotor with Encoder - [Product Link](https://www.pololu.com/product/3675)
 * OPT3001 Ambient Light Sensor - TI BP-BASSENSORSMKII BoosterPack - [Product Link](https://www.ti.com/tool/BP-BASSENSORSMKII)
-## Overview
 
+## Overview
+This Lab introduces us to the OPT3001 Ambient Light sensor as well as the I2C communication protocol. I2C is also known as Inter-Intergrated Circuit and it is a two wire communication protocol. The goal of this lab is to write code that utilizes the OPT3001 Ambient Light sensor and I2C to transmit the data from the sensor to our Robot. 
 
 ## Components Used:
 For this lab we used the following components:
@@ -18,7 +19,8 @@ For this lab we used the following components:
 * USB-A to Micro-USB cable
 * TI-RSLK MAX Chassis 
 * Oscilloscope Probes
-* * OPT3001 Ambient Light Sensor - TI BP-BASSENSORSMKII BoosterPack - [Product Link](https://www.ti.com/tool/BP-BASSENSORSMKII)
+* OPT3001 Ambient Light Sensor - TI BP-BASSENSORSMKII BoosterPack - [Product Link](https://www.ti.com/tool/BP-BASSENSORSMKII)
+
 ## Pre Lab
 1. What is lux? What formula is used to calculate the lux measured by the OPT3001
 Ambient Light Sensor? Refer to the OPT3001 Datasheet in the Result Register
@@ -53,18 +55,43 @@ there is a discrepancy between the measured and expected clock frequency values,
 explain why.
 
 ## Analysis and Results:
+To start this Lab we first wrote a function that would initialize the I2C communication using the EUSCI_B1 module. After doing this We moved onto writing several different functions to utilize the I2C communciation, they are:
+* EUSCI_B1_I2C_Send_A_Byte 
+* EUSCI_B1_I2C_Send_Multiple_Bytes
+* EUSCI_B1_I2C_Receive_A_Byte
+* EUSCI_B1_I2C_Receive_Multiple_Bytes
+
+Moving on from this we moved to the OPT3001.c source file and completed the functions for the sensor:
+* OPT3001_Write_Data
+* OPT3001_Read_Data
+* OPT3001_Write_Register
+* OPT3001_Write_Configuration
+* OPT3001_Init
+
+After this we moved into the main.c source file, here we included the neccessary header files, included several define statements and created global variables. We also updated the main function and initalized several different functions, such as the Motor_Init(), EUSCI_B1_I2C_Init() and OPT3001_Init(). Next we wrote the functions Controller_1(), Timer_A1_Periodic_Task() and Sample_Light_Sensor(). The Controller_1() function is used to move the robot if the lux value was greater than or equal to the threshold value, the Timer_A1_Periodic_Task() is used to Periodically call Controller_1() and Sample_Light_Sensor() is used to calculate the lux value. Then we updated the main function to print out the value from the light sensor. To finish the Procedure we tested the light sensor and used an oscilloscope to see the values of SDA and SCL, these were the result images:
+* 
+* 
+
+Moving on to the task, for this task we had to change the Controller_1 function to include the following requirements:
+* The speed of the otors should gradually increase as the measured light intesnity increases
+* The duty cycle for the motors should never be above 70%
+* If the lux value is too low, then the motors should stop running
+
+Finally we recorded a video of our task successfully working
 
 ## Known Issues or Limitations
 No known issues or limitations.
 
 ## Author Contribution
 * Michael Sanchez
-    * 
+    * Worked on the odd numbered Pre and Post lab questions
     * 
 * Gil Gandionco 
-    * 
+    * Worked on the even numbered Pre and Post lab questions.
     * 
 ## References
 
 * MSP432P4xx SimpleLink™ Microcontrollers
 Technical Reference Manual
+* [OPT3001 Ambient Light Sensor (ALS) datasheet](https://www.ti.com/lit/ds/symlink/opt3001.pdf?ts=1795059983792)
+
