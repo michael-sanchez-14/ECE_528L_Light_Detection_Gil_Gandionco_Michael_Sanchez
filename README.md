@@ -42,12 +42,22 @@ A struct in C is a user defined data type, it is used to group different variabl
 ## Post Lab
 1. What would happen to the shape of the SCL and SDA signals if the values of the pull-
 up resistors were significantly increased?
+If the values of the pull-up resistors were significantly increased this would cause the the rising edge of the signal to gradually increase instead of going from low to high immediately. The effects of this can be seen in the images in the Analysis and Results section of the README.
 
 2. How can multiple peripheral devices use the same I2C bus? How does the main I2C
 controller know when to transmit or receive data from the peripheral device?
 
 3. What are some advantages and disadvantages of using I2C? List at least three
 reasons for each.
+Advantages:
+* Less wires needed to physically connect two devices
+* Supports communication between multiple master and multiple slave devices
+* Device specific address means that it makes it easier to connect multiple devices, we can just add on another device and that device is only communicating if its address is received
+
+Disadvantages:
+* Half duplex, meaning it can only take in one direction of data 
+* An error in the wiring can cause the other slave devices to not get data when it should
+* Slower compared to other communication protocols like SPI
 
 4. Based on your results from the Procedure section, what was your measured SCL
 clock frequency? Is this value higher or lower than the expected SCL frequency? If
@@ -85,13 +95,16 @@ No known issues or limitations.
 ## Author Contribution
 * Michael Sanchez
     * Worked on the odd numbered Pre and Post lab questions
-    * 
+    * Worked on the procedure 
 * Gil Gandionco 
     * Worked on the even numbered Pre and Post lab questions.
-    * 
+    * Worked on the task
 ## References
 
 * MSP432P4xx SimpleLink™ Microcontrollers
 Technical Reference Manual
 * [OPT3001 Ambient Light Sensor (ALS) datasheet](https://www.ti.com/lit/ds/symlink/opt3001.pdf?ts=1795059983792)
+* [EmbeddedInterviewLab](https://embeddedinterviewlab.com/questions/what-are-the-advantages-and-disadvantages-of-i2c/)
+* [TotalPhase](https://www.totalphase.com/blog/2016/08/advantages-limitations-i2c-communication/?srsltid=AY6E962cxMUXmXl7z55fM4od1YrxWYLTuslnrkpiIEGi7yGYAQrWqcSg)
+
 
