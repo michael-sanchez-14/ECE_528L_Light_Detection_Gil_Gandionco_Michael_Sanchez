@@ -9,7 +9,7 @@ The Light Detection (I2C) lab interfaces with the following:
 * OPT3001 Ambient Light Sensor - TI BP-BASSENSORSMKII BoosterPack - [Product Link](https://www.ti.com/tool/BP-BASSENSORSMKII)
 
 ## Overview
-This Lab introduces us to the OPT3001 Ambient Light sensor as well as the I2C communication protocol. I2C is also known as Inter-Intergrated Circuit and it is a two wire communication protocol. The goal of this lab is to write code that utilizes the OPT3001 Ambient Light sensor and I2C to transmit the data from the sensor to our Robot. 
+This Lab introduces the implementation of the I2C communication protocol. I2C is also known as Inter-Intergrated Circuit which is a two wire communication protocol. The lab involves interfacing the OPT3001 Ambient Light sensor through the eUSCI-B1 module. The sensor is used to measure the ambient light intensity in lux and transmits the data to the robot using I2C. The objective of the lab is to control the speed of the robot based on the light intensity using data retrieved from the sensor.
 
 ## Components Used:
 For this lab we used the following components:
@@ -65,29 +65,30 @@ Disadvantages:
 The measure SCL clock frequency was 68.18 kHz while the expected is 400 kHz. The results did not display a clean square wave as seen by the rounded edges and irregular peaks.
 
 ## Analysis and Results:
-To start this Lab we first wrote a function that would initialize the I2C communication using the EUSCI_B1 module. After doing this We moved onto writing several different functions to utilize the I2C communciation, they are:
+The start of the lab required a function that would initialize the I2C communication using the EUSCI_B1 module. After initializing, several different functions were implemented that utilize the I2C communciation. The functions are:
 * EUSCI_B1_I2C_Send_A_Byte 
 * EUSCI_B1_I2C_Send_Multiple_Bytes
 * EUSCI_B1_I2C_Receive_A_Byte
 * EUSCI_B1_I2C_Receive_Multiple_Bytes
 
-Moving on from this we moved to the OPT3001.c source file and completed the functions for the sensor:
+Next was modifying OPT3001.c source file and completing the functions for the sensor:
 * OPT3001_Write_Data
 * OPT3001_Read_Data
 * OPT3001_Write_Register
 * OPT3001_Write_Configuration
 * OPT3001_Init
 
-After this we moved into the main.c source file, here we included the neccessary header files, included several define statements and created global variables. We also updated the main function and initalized several different functions, such as the Motor_Init(), EUSCI_B1_I2C_Init() and OPT3001_Init(). Next we wrote the functions Controller_1(), Timer_A1_Periodic_Task() and Sample_Light_Sensor(). The Controller_1() function is used to move the robot if the lux value was greater than or equal to the threshold value, the Timer_A1_Periodic_Task() is used to Periodically call Controller_1() and Sample_Light_Sensor() is used to calculate the lux value. Then we updated the main function to print out the value from the light sensor. To finish the Procedure we tested the light sensor and used an oscilloscope to see the values of SDA and SCL, these were the result images:
-* 
-* 
+The lab consist of configuring the main.c source file to include the neccessary header files, define statements, and global variables. The main function was updated to initalize several different functions such as the Motor_Init(), EUSCI_B1_I2C_Init(), and OPT3001_Init(). Several functions were implemented like Controller_1(), Timer_A1_Periodic_Task() and Sample_Light_Sensor(). The Controller_1() function controlled the behavior of the robot by making it move forward if the lux value was greater than or equal to the threshold value. The Timer_A1_Periodic_Task() was used to periodically call Controller_1(). Sample_Light_Sensor() calculated the lux value. The main function printed out the data from the light sensor into the serial terminal. The lab involved using an oscilloscope to see the data from the SDA and SCL. The images from the oscilloscope are:
 
-Moving on to the task, for this task we had to change the Controller_1 function to include the following requirements:
-* The speed of the otors should gradually increase as the measured light intesnity increases
+* [image1](ece528L_i2c_transaction.jpg)
+* [image2](ece528L_opt3001_i2c_address.jpg)
+
+Lastly, the lab required to change the Controller_1() function to include the following requirements:
+* The speed of the motors should gradually increase as the measured light intesnity increases
 * The duty cycle for the motors should never be above 70%
 * If the lux value is too low, then the motors should stop running
 
-Finally we recorded a video of our task successfully working
+The recorded video of the task working successfully is seen in [video](ece528L_task_video.mp4).
 
 ## Known Issues or Limitations
 No known issues or limitations.
