@@ -12,7 +12,7 @@
  *  - Timer_A0: Used to generate PWM signals that will be used to drive the DC motors
  *  - Timer_A1: Used to generate periodic interrupts at a specified rate (1 kHz)
  *
- * @author
+ * @author Gil Gandionco & Michael Sanchez
  */
 
 #include <stdint.h>
@@ -29,12 +29,14 @@
 
 
 #define DEBUG_ACTIVE
-#define LUX_THRESHOLD 5000
+#define LUX_THRESHOLD 1500
+#define LUX_MAX 5000
 OPT3001_Result Light;
 static double lux = 0;
 static uint8_t lux_done = 0;
-static uint16_t Duty_Cycle_Left = 3750;
-static uint16_t Duty_Cycle_Right = 3750;
+static double Duty_Cycle_Threshold = 0;
+static uint16_t Duty_Cycle_Left = 5000;
+static uint16_t Duty_Cycle_Right = 5000;
 
 /**
  * @brief This function samples the OPT3001 Ambient Light Sensor and calculates the lux
@@ -95,7 +97,9 @@ void Controller_1()
 {
     if(lux >= LUX_THRESHOLD)
     {
-        Motor_Forward(Duty_Cycle_Left, Duty_Cycle_Right);
+        Duty_Cycle_Threshold = (lux / LUX_MAX);
+        Duty_Cycle_Threshold = (Duty_Cycle_Threshold > 0.70) ? 0.70 : Duty_Cycle_Threshold;
+        Motor_Forward(Duty_Cycle_Left * Duty_Cycle_Threshold, Duty_Cycle_Right * Duty_Cycle_Threshold);
     }
     else
     {
