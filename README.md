@@ -62,7 +62,7 @@ Disadvantages:
 
 4. Based on your results from the Procedure section, what was your measured SCL clock frequency? Is this value higher or lower than the expected SCL frequency? If there is a discrepancy between the measured and expected clock frequency values, explain why.
 
-The measure SCL clock frequency was 68.18 kHz while the expected is 400 kHz. The results did not display a clean square wave as seen by the rounded edges and irregular peaks.
+The measure SCL clock frequency was 68.18 kHz while the expected is 400 kHz. The results did not display a clean square wave as seen by the rounded edges and irregular peaks. The discrepancy could have been resulted from faulty probe and oscilloscope sampling limitations.
 
 ## Analysis and Results:
 The start of the lab required a function that would initialize the I2C communication using the EUSCI_B1 module. After initializing, several different functions were implemented that utilize the I2C communciation. The functions are:
