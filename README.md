@@ -76,15 +76,15 @@ Moving on from this we moved to the OPT3001.c source file and completed the func
 * OPT3001_Init
 
 After this we moved into the main.c source file, here we included the neccessary header files, included several define statements and created global variables. We also updated the main function and initalized several different functions, such as the Motor_Init(), EUSCI_B1_I2C_Init() and OPT3001_Init(). Next we wrote the functions Controller_1(), Timer_A1_Periodic_Task() and Sample_Light_Sensor(). The Controller_1() function is used to move the robot if the lux value was greater than or equal to the threshold value, the Timer_A1_Periodic_Task() is used to Periodically call Controller_1() and Sample_Light_Sensor() is used to calculate the lux value. Then we updated the main function to print out the value from the light sensor. To finish the Procedure we tested the light sensor and used an oscilloscope to see the values of SDA and SCL, these were the result images:
-* 
-* 
+* [image1](ece528L_i2c_transaction.jpg)
+* [image2](ece528L_opt3001_i2c_address.jpg)
 
 Moving on to the task, for this task we had to change the Controller_1 function to include the following requirements:
 * The speed of the otors should gradually increase as the measured light intesnity increases
 * The duty cycle for the motors should never be above 70%
 * If the lux value is too low, then the motors should stop running
 
-Finally we recorded a video of our task successfully working
+Finally we recorded a video of our task successfully working [video](ece528L_task_video.mp4). 
 
 ## Known Issues or Limitations
 No known issues or limitations.
